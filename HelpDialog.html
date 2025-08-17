@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+        background-color: #f9f9f9;
+        line-height: 1.6;
+      }
+      
+      .container {
+        background-color: white;
+        padding: 25px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        max-width: 580px;
+        max-height: 500px;
+        overflow-y: auto;
+      }
+      
+      h1 {
+        color: #5a4fcf;
+        margin-top: 0;
+        text-align: center;
+        border-bottom: 3px solid #e0e0e0;
+        padding-bottom: 15px;
+        font-size: 24px;
+      }
+      
+      h2 {
+        color: #333;
+        font-size: 18px;
+        margin-top: 25px;
+        margin-bottom: 10px;
+        border-left: 4px solid #5a4fcf;
+        padding-left: 10px;
+      }
+      
+      h3 {
+        color: #555;
+        font-size: 16px;
+        margin-top: 20px;
+        margin-bottom: 8px;
+      }
+      
+      .section {
+        margin-bottom: 20px;
+        padding: 15px;
+        background-color: #f8f9fa;
+        border-radius: 5px;
+        border: 1px solid #e9ecef;
+      }
+      
+      .feature-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin: 15px 0;
+      }
+      
+      .feature-card {
+        background-color: white;
+        padding: 12px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+      }
+      
+      .feature-card h4 {
+        margin: 0 0 8px 0;
+        color: #5a4fcf;
+        font-size: 14px;
+      }
+      
+      .feature-card p {
+        margin: 0;
+        font-size: 12px;
+        color: #666;
+      }
+      
+      .quick-start {
+        background-color: #e7f3ff;
+        border: 1px solid #b8daff;
+        border-radius: 5px;
+        padding: 15px;
+        margin: 15px 0;
+      }
+      
+      .quick-start h3 {
+        margin-top: 0;
+        color: #0056b3;
+      }
+      
+      .steps {
+        margin-left: 20px;
+      }
+      
+      .steps li {
+        margin-bottom: 8px;
+        font-size: 14px;
+      }
+      
+      .warning {
+        background-color: #fff3cd;
+        border: 1px solid #ffeaa7;
+        border-radius: 5px;
+        padding: 12px;
+        margin: 15px 0;
+      }
+      
+      .warning h4 {
+        margin: 0 0 8px 0;
+        color: #856404;
+      }
+      
+      .troubleshooting {
+        background-color: #f8d7da;
+        border: 1px solid #f5c6cb;
+        border-radius: 5px;
+        padding: 15px;
+        margin: 15px 0;
+      }
+      
+      .troubleshooting h4 {
+        margin: 0 0 10px 0;
+        color: #721c24;
+      }
+      
+      .troubleshooting ul {
+        margin: 8px 0;
+        padding-left: 20px;
+      }
+      
+      .troubleshooting li {
+        font-size: 13px;
+        margin-bottom: 5px;
+      }
+      
+      .button-group {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 15px;
+        border-top: 1px solid #e0e0e0;
+      }
+      
+      button {
+        background-color: #5a4fcf;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        margin: 0 5px;
+      }
+      
+      button:hover {
+        background-color: #4a3fb8;
+      }
+      
+      .close-button {
+        background-color: #6c757d;
+      }
+      
+      .close-button:hover {
+        background-color: #545b62;
+      }
+      
+      .status-button {
+        background-color: #28a745;
+      }
+      
+      .status-button:hover {
+        background-color: #218838;
+      }
+      
+      a {
+        color: #5a4fcf;
+        text-decoration: none;
+      }
+      
+      a:hover {
+        text-decoration: underline;
+      }
+      
+      .emoji {
+        font-size: 16px;
+        margin-right: 5px;
+      }
+      
+      code {
+        background-color: #f8f9fa;
+        padding: 2px 4px;
+        border-radius: 3px;
+        font-family: 'Courier New', monospace;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🏃‍♀️ Habitica Analytics Help</h1>
+      
+      <div class="quick-start">
+        <h3>🚀 Quick Start Guide</h3>
+        <ol class="steps">
+          <li><strong>Setup API:</strong> Get your User ID and API Token from <a href="https://habitica.com/user/settings/api" target="_blank">Habitica Settings</a></li>
+          <li><strong>Configure:</strong> Use "Setup API Configuration" in the menu</li>
+          <li><strong>Collect Data:</strong> Run "Manual Data Collection" first time</li>
+          <li><strong>Enable Automation:</strong> Use "Setup Automated Collection" for continuous monitoring</li>
+          <li><strong>View Reports:</strong> Check the Dashboard sheet for insights</li>
+        </ol>
+      </div>
+      
+      <h2>📊 Key Features</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h4>📈 Data Collection</h4>
+          <p>Automated data gathering every 6 hours with multiple backup strategies</p>
+        </div>
+        <div class="feature-card">
+          <h4>🔮 Predictions</h4>
+          <p>30-day forecasts for task completion and streak maintenance</p>
+        </div>
+        <div class="feature-card">
+          <h4>📊 Analytics</h4>
+          <p>Comprehensive statistics, trends, and behavioral pattern analysis</p>
+        </div>
+        <div class="feature-card">
+          <h4>🚨 Risk Alerts</h4>
+          <p>Early warnings for burnout, motivation decline, and streak breaks</p>
+        </div>
+        <div class="feature-card">
+          <h4>📋 Reports</h4>
+          <p>Daily, weekly, and monthly automated report generation</p>
+        </div>
+        <div class="feature-card">
+          <h4>💡 Recommendations</h4>
+          <p>AI-powered suggestions for habit optimization and improvement</p>
+        </div>
+      </div>
+      
+      <h2>🎯 Understanding Your Dashboard</h2>
+      <div class="section">
+        <h3>Main Metrics</h3>
+        <ul>
+          <li><strong>Completion Rate:</strong> Percentage of tasks completed daily</li>
+          <li><strong>Consistency Score:</strong> How regular your habit completion patterns are</li>
+          <li><strong>Momentum:</strong> Recent performance vs. historical average</li>
+          <li><strong>Risk Level:</strong> Overall assessment of habit maintenance risk</li>
+        </ul>
+        
+        <h3>Prediction Confidence</h3>
+        <ul>
+          <li><strong>High (70%+):</strong> Very reliable predictions based on strong patterns</li>
+          <li><strong>Medium (50-70%):</strong> Moderate confidence, some uncertainty</li>
+          <li><strong>Low (&lt;50%):</strong> Limited data or inconsistent patterns</li>
+        </ul>
+      </div>
+      
+      <h2>⚙️ Menu Functions</h2>
+      <div class="section">
+        <ul>
+          <li><strong>Setup API Configuration:</strong> Initial setup and credential management</li>
+          <li><strong>Manual Data Collection:</strong> Immediate data gathering from Habitica</li>
+          <li><strong>Generate Report:</strong> Create comprehensive analytics report</li>
+          <li><strong>Run Predictions:</strong> Generate forecasts for next 30 days</li>
+          <li><strong>Setup Automated Collection:</strong> Enable 6-hour automatic data gathering</li>
+        </ul>
+      </div>
+      
+      <div class="warning">
+        <h4>⚠️ Important Notes</h4>
+        <ul>
+          <li>Allow 7-30 days for prediction models to become accurate</li>
+          <li>Keep automation enabled for best results</li>
+          <li>Your data never leaves Google's secure servers</li>
+          <li>API credentials are encrypted and stored securely</li>
+        </ul>
+      </div>
+      
+      <h2>🔧 Troubleshooting</h2>
+      <div class="troubleshooting">
+        <h4>🚫 Common Issues</h4>
+        
+        <h4>API Connection Failed:</h4>
+        <ul>
+          <li>Verify User ID and API Token are correct</li>
+          <li>Check Habitica account is active and accessible</li>
+          <li>Wait a few minutes if you hit rate limits</li>
+        </ul>
+        
+        <h4>Data Collection Stopped:</h4>
+        <ul>
+          <li>Check system status from the menu</li>
+          <li>Re-run "Setup Automated Collection"</li>
+          <li>Manually run data collection to test</li>
+        </ul>
+        
+        <h4>Dashboard Not Updating:</h4>
+        <ul>
+          <li>Run "Generate Report" manually</li>
+          <li>Refresh the spreadsheet (Ctrl+R or Cmd+R)</li>
+          <li>Check for formula errors in cells</li>
+        </ul>
+        
+        <h4>Predictions Seem Wrong:</h4>
+        <ul>
+          <li>Allow more time for model training (30+ days)</li>
+          <li>Check data consistency and collection frequency</li>
+          <li>Verify timezone settings in advanced config</li>
+        </ul>
+      </div>
+      
+      <h2>🔒 Privacy & Security</h2>
+      <div class="section">
+        <ul>
+          <li><strong>Local Storage:</strong> All data stays in your Google Drive</li>
+          <li><strong>Encrypted Credentials:</strong> API tokens securely stored</li>
+          <li><strong>No Third-Party Access:</strong> Data never shared externally</li>
+          <li><strong>Audit Trail:</strong> Complete log of all operations</li>
+        </ul>
+      </div>
+      
+      <h2>📈 Getting Better Results</h2>
+      <div class="section">
+        <h3>For Accurate Predictions:</h3>
+        <ul>
+          <li>Keep automation enabled for consistent data collection</li>
+          <li>Maintain regular habit completion patterns</li>
+          <li>Use the system for at least 2-4 weeks before trusting predictions</li>
+          <li>Review and act on recommendations provided</li>
+        </ul>
+        
+        <h3>For Better Insights:</h3>
+        <ul>
+          <li>Set up proper tags and categories in Habitica</li>
+          <li>Use consistent difficulty levels for tasks</li>
+          <li>Review weekly and monthly trend reports</li>
+          <li>Pay attention to risk warnings and suggestions</li>
+        </ul>
+      </div>
+      
+      <h2>🆘 Need More Help?</h2>
+      <div class="section">
+        <ol>
+          <li>Check the system status for current health</li>
+          <li>Review the execution log in Apps Script editor</li>
+          <li>Try the troubleshooting steps above</li>
+          <li>Reset system as last resort (destroys data)</li>
+        </ol>
+      </div>
+      
+      <div class="button-group">
+        <button type="button" class="status-button" onclick="checkSystemStatus()">📊 Check System Status</button>
+        <button type="button" onclick="openHabiticaAPI()">🔗 Habitica API Settings</button>
+        <button type="button" class="close-button" onclick="google.script.host.close()">✅ Close Help</button>
+      </div>
+    </div>
+
+    <script>
+      function checkSystemStatus() {
+        google.script.run
+          .withSuccessHandler(function() {
+            alert('System status check completed. Check the main menu for detailed status information.');
+          })
+          .withFailureHandler(function(error) {
+            alert('Status check failed: ' + error.toString());
+          })
+          .showSystemStatus();
+      }
+      
+      function openHabiticaAPI() {
+        window.open('https://habitica.com/user/settings/api', '_blank');
+      }
+    </script>
+  </body>
+</html>

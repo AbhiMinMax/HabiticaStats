@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background-color: #f9f9f9;
+      }
+      
+      .container {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      
+      h2 {
+        color: #5a4fcf;
+        margin-top: 0;
+        text-align: center;
+      }
+      
+      .form-group {
+        margin-bottom: 15px;
+      }
+      
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #333;
+      }
+      
+      input[type="text"], input[type="password"] {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 14px;
+      }
+      
+      .help-text {
+        font-size: 12px;
+        color: #666;
+        margin-top: 5px;
+        line-height: 1.4;
+      }
+      
+      .button-group {
+        text-align: center;
+        margin-top: 20px;
+      }
+      
+      button {
+        background-color: #5a4fcf;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        margin: 0 5px;
+      }
+      
+      button:hover {
+        background-color: #4a3fb8;
+      }
+      
+      button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+      
+      .test-button {
+        background-color: #28a745;
+      }
+      
+      .test-button:hover {
+        background-color: #218838;
+      }
+      
+      .status-message {
+        margin-top: 10px;
+        padding: 10px;
+        border-radius: 4px;
+        text-align: center;
+        display: none;
+      }
+      
+      .status-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+      
+      .status-error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+      
+      .info-box {
+        background-color: #e7f3ff;
+        border: 1px solid #b8daff;
+        border-radius: 4px;
+        padding: 15px;
+        margin-bottom: 20px;
+      }
+      
+      .info-box h3 {
+        margin-top: 0;
+        color: #0056b3;
+      }
+      
+      .setup-steps {
+        margin-left: 20px;
+      }
+      
+      .setup-steps li {
+        margin-bottom: 8px;
+      }
+      
+      a {
+        color: #5a4fcf;
+        text-decoration: none;
+      }
+      
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>🏃‍♀️ Habitica Analytics Setup</h2>
+      
+      <div class="info-box">
+        <h3>Getting Your API Credentials</h3>
+        <ol class="setup-steps">
+          <li>Go to <a href="https://habitica.com/user/settings/api" target="_blank">Habitica API Settings</a></li>
+          <li>Copy your <strong>User ID</strong> (long string of letters and numbers)</li>
+          <li>Copy your <strong>API Token</strong> (starts with your User ID)</li>
+          <li>Paste both values below</li>
+        </ol>
+        <p><strong>Note:</strong> Your credentials are stored securely and only used to fetch your Habitica data.</p>
+      </div>
+      
+      <form id="configForm">
+        <div class="form-group">
+          <label for="userId">Habitica User ID:</label>
+          <input type="text" id="userId" name="userId" placeholder="e.g., 12345678-1234-1234-1234-123456789abc" required>
+          <div class="help-text">
+            This is a long string of letters and numbers found in your Habitica API settings.
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="apiToken">Habitica API Token:</label>
+          <input type="password" id="apiToken" name="apiToken" placeholder="Your API token from Habitica" required>
+          <div class="help-text">
+            Keep this secret! It starts with your User ID followed by a hyphen and more characters.
+          </div>
+        </div>
+        
+        <div class="button-group">
+          <button type="button" id="testBtn" class="test-button">Test Connection</button>
+          <button type="submit" id="saveBtn">Save & Setup</button>
+          <button type="button" onclick="google.script.host.close()">Cancel</button>
+        </div>
+        
+        <div id="statusMessage" class="status-message"></div>
+      </form>
+    </div>
+
+    <script>
+      // Test connection to Habitica API
+      document.getElementById('testBtn').addEventListener('click', function() {
+        const userId = document.getElementById('userId').value.trim();
+        const apiToken = document.getElementById('apiToken').value.trim();
+        
+        if (!userId || !apiToken) {
+          showStatus('Please enter both User ID and API Token', 'error');
+          return;
+        }
+        
+        const testBtn = document.getElementById('testBtn');
+        testBtn.disabled = true;
+        testBtn.textContent = 'Testing...';
+        
+        google.script.run
+          .withSuccessHandler(function(result) {
+            testBtn.disabled = false;
+            testBtn.textContent = 'Test Connection';
+            
+            if (result.success) {
+              showStatus(`✅ Connection successful! Welcome, ${result.username} (Level ${result.level})`, 'success');
+            } else {
+              showStatus(`❌ Connection failed: ${result.error}`, 'error');
+            }
+          })
+          .withFailureHandler(function(error) {
+            testBtn.disabled = false;
+            testBtn.textContent = 'Test Connection';
+            showStatus(`❌ Test failed: ${error.toString()}`, 'error');
+          })
+          .testConnectionWithCredentials(userId, apiToken);
+      });
+      
+      // Save configuration and setup spreadsheet
+      document.getElementById('configForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const userId = document.getElementById('userId').value.trim();
+        const apiToken = document.getElementById('apiToken').value.trim();
+        
+        if (!userId || !apiToken) {
+          showStatus('Please enter both User ID and API Token', 'error');
+          return;
+        }
+        
+        const saveBtn = document.getElementById('saveBtn');
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'Setting up...';
+        
+        google.script.run
+          .withSuccessHandler(function(result) {
+            if (result.success) {
+              showStatus('✅ Setup completed successfully! You can now close this dialog.', 'success');
+              setTimeout(() => {
+                google.script.host.close();
+              }, 2000);
+            } else {
+              saveBtn.disabled = false;
+              saveBtn.textContent = 'Save & Setup';
+              showStatus(`❌ Setup failed: ${result.error}`, 'error');
+            }
+          })
+          .withFailureHandler(function(error) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = 'Save & Setup';
+            showStatus(`❌ Setup failed: ${error.toString()}`, 'error');
+          })
+          .saveConfigurationAndSetup(userId, apiToken);
+      });
+      
+      function showStatus(message, type) {
+        const statusDiv = document.getElementById('statusMessage');
+        statusDiv.textContent = message;
+        statusDiv.className = `status-message status-${type}`;
+        statusDiv.style.display = 'block';
+        
+        if (type === 'success') {
+          setTimeout(() => {
+            statusDiv.style.display = 'none';
+          }, 5000);
+        }
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background-color: #f9f9f9;
+      }
+      
+      .container {
+        background-color: white;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        max-width: 500px;
+      }
+      
+      h2 {
+        color: #5a4fcf;
+        margin-top: 0;
+        text-align: center;
+        border-bottom: 2px solid #e0e0e0;
+        padding-bottom: 10px;
+      }
+      
+      .section {
+        margin-bottom: 25px;
+        padding: 15px;
+        background-color: #f8f9fa;
+        border-radius: 5px;
+        border-left: 4px solid #5a4fcf;
+      }
+      
+      .section h3 {
+        margin-top: 0;
+        color: #333;
+        font-size: 16px;
+      }
+      
+      .form-group {
+        margin-bottom: 15px;
+      }
+      
+      label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+        color: #333;
+      }
+      
+      input[type="number"], select {
+        width: 100%;
+        padding: 8px;
+        border: 1px solid #ddd;
+        border-radius: 4px;
+        box-sizing: border-box;
+        font-size: 14px;
+      }
+      
+      .help-text {
+        font-size: 12px;
+        color: #666;
+        margin-top: 5px;
+        line-height: 1.4;
+      }
+      
+      .status-info {
+        background-color: #e7f3ff;
+        border: 1px solid #b8daff;
+        border-radius: 4px;
+        padding: 10px;
+        margin-bottom: 15px;
+      }
+      
+      .status-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+      }
+      
+      .status-label {
+        font-weight: bold;
+      }
+      
+      .status-value {
+        color: #666;
+      }
+      
+      .button-group {
+        text-align: center;
+        margin-top: 25px;
+        padding-top: 15px;
+        border-top: 1px solid #e0e0e0;
+      }
+      
+      button {
+        background-color: #5a4fcf;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        margin: 0 5px;
+      }
+      
+      button:hover {
+        background-color: #4a3fb8;
+      }
+      
+      button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+      
+      .save-button {
+        background-color: #28a745;
+      }
+      
+      .save-button:hover {
+        background-color: #218838;
+      }
+      
+      .reset-button {
+        background-color: #dc3545;
+      }
+      
+      .reset-button:hover {
+        background-color: #c82333;
+      }
+      
+      .status-message {
+        margin-top: 15px;
+        padding: 10px;
+        border-radius: 4px;
+        text-align: center;
+        display: none;
+      }
+      
+      .status-success {
+        background-color: #d4edda;
+        color: #155724;
+        border: 1px solid #c3e6cb;
+      }
+      
+      .status-error {
+        background-color: #f8d7da;
+        color: #721c24;
+        border: 1px solid #f5c6cb;
+      }
+      
+      .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 50px;
+        height: 24px;
+      }
+      
+      .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #ccc;
+        transition: .4s;
+        border-radius: 24px;
+      }
+      
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: .4s;
+        border-radius: 50%;
+      }
+      
+      input:checked + .slider {
+        background-color: #5a4fcf;
+      }
+      
+      input:checked + .slider:before {
+        transform: translateX(26px);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>⚙️ Advanced Configuration</h2>
+      
+      <div class="section">
+        <h3>📊 Current System Status</h3>
+        <div class="status-info" id="systemStatus">
+          <div class="status-row">
+            <span class="status-label">API Status:</span>
+            <span class="status-value" id="apiStatus">Loading...</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Automation:</span>
+            <span class="status-value" id="automationStatus">Loading...</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Last Collection:</span>
+            <span class="status-value" id="lastCollection">Loading...</span>
+          </div>
+          <div class="status-row">
+            <span class="status-label">Total Collections:</span>
+            <span class="status-value" id="totalCollections">Loading...</span>
+          </div>
+        </div>
+      </div>
+      
+      <form id="configForm">
+        <div class="section">
+          <h3>🔄 Collection Settings</h3>
+          
+          <div class="form-group">
+            <label for="collectionFrequency">Collection Frequency (hours):</label>
+            <input type="number" id="collectionFrequency" min="1" max="24" value="6" required>
+            <div class="help-text">How often to collect data from Habitica (1-24 hours)</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="dataRetention">Data Retention (days):</label>
+            <input type="number" id="dataRetention" min="30" max="3650" value="730" required>
+            <div class="help-text">How long to keep raw data (30 days to 10 years)</div>
+          </div>
+        </div>
+        
+        <div class="section">
+          <h3>🔮 Prediction Settings</h3>
+          
+          <div class="form-group">
+            <label for="predictionHorizon">Prediction Horizon (days):</label>
+            <input type="number" id="predictionHorizon" min="7" max="90" value="30" required>
+            <div class="help-text">How many days ahead to predict (7-90 days)</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="confidenceThreshold">Minimum Confidence Threshold:</label>
+            <select id="confidenceThreshold">
+              <option value="0.5">50% - Low confidence</option>
+              <option value="0.6">60% - Moderate confidence</option>
+              <option value="0.7" selected>70% - High confidence</option>
+              <option value="0.8">80% - Very high confidence</option>
+            </select>
+            <div class="help-text">Minimum confidence level for predictions and alerts</div>
+          </div>
+        </div>
+        
+        <div class="section">
+          <h3>🕐 Time & Location</h3>
+          
+          <div class="form-group">
+            <label for="timezone">Timezone:</label>
+            <select id="timezone">
+              <option value="UTC">UTC (Universal)</option>
+              <option value="America/New_York">Eastern Time (US)</option>
+              <option value="America/Chicago">Central Time (US)</option>
+              <option value="America/Denver">Mountain Time (US)</option>
+              <option value="America/Los_Angeles">Pacific Time (US)</option>
+              <option value="Europe/London">London (GMT)</option>
+              <option value="Europe/Paris">Central European Time</option>
+              <option value="Asia/Tokyo">Japan Standard Time</option>
+              <option value="Australia/Sydney">Australian Eastern Time</option>
+            </select>
+            <div class="help-text">Your local timezone for accurate time-based analysis</div>
+          </div>
+          
+          <div class="form-group">
+            <label for="reportTime">Daily Report Time:</label>
+            <select id="reportTime">
+              <option value="20">8:00 PM</option>
+              <option value="21">9:00 PM</option>
+              <option value="22">10:00 PM</option>
+              <option value="23" selected>11:00 PM</option>
+              <option value="0">12:00 AM (Midnight)</option>
+              <option value="6">6:00 AM</option>
+              <option value="7">7:00 AM</option>
+              <option value="8">8:00 AM</option>
+            </select>
+            <div class="help-text">When to generate daily reports</div>
+          </div>
+        </div>
+        
+        <div class="section">
+          <h3>🚨 Alert Settings</h3>
+          
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="streakAlerts" checked> Streak Break Warnings
+            </label>
+            <div class="help-text">Get alerts when streaks are at risk of breaking</div>
+          </div>
+          
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="motivationAlerts" checked> Motivation Decline Alerts
+            </label>
+            <div class="help-text">Get notified when motivation patterns show decline</div>
+          </div>
+          
+          <div class="form-group">
+            <label>
+              <input type="checkbox" id="achievementAlerts" checked> Achievement Notifications
+            </label>
+            <div class="help-text">Get notified about milestones and achievements</div>
+          </div>
+        </div>
+        
+        <div class="button-group">
+          <button type="button" id="testBtn">🧪 Test Settings</button>
+          <button type="submit" id="saveBtn" class="save-button">💾 Save Configuration</button>
+          <button type="button" id="resetBtn" class="reset-button">🔄 Reset to Defaults</button>
+          <button type="button" onclick="google.script.host.close()">❌ Cancel</button>
+        </div>
+        
+        <div id="statusMessage" class="status-message"></div>
+      </form>
+    </div>
+
+    <script>
+      // Load current configuration
+      google.script.run
+        .withSuccessHandler(function(config) {
+          document.getElementById('collectionFrequency').value = config.collectionFrequency;
+          document.getElementById('dataRetention').value = config.dataRetentionDays;
+          document.getElementById('predictionHorizon').value = config.predictionHorizonDays;
+          document.getElementById('timezone').value = config.timezone;
+          
+          // Update status display
+          document.getElementById('apiStatus').textContent = config.apiConfigured ? '✅ Configured' : '❌ Not Configured';
+          document.getElementById('automationStatus').textContent = config.autoCollectionEnabled ? '✅ Enabled' : '❌ Disabled';
+          document.getElementById('lastCollection').textContent = config.lastCollection === 'Never' ? 'Never' : new Date(config.lastCollection).toLocaleString();
+          document.getElementById('totalCollections').textContent = config.totalCollections;
+        })
+        .withFailureHandler(function(error) {
+          showStatus('Failed to load configuration: ' + error.toString(), 'error');
+        })
+        .getCurrentConfig();
+      
+      // Test settings
+      document.getElementById('testBtn').addEventListener('click', function() {
+        const testBtn = document.getElementById('testBtn');
+        testBtn.disabled = true;
+        testBtn.textContent = '🧪 Testing...';
+        
+        google.script.run
+          .withSuccessHandler(function(result) {
+            testBtn.disabled = false;
+            testBtn.textContent = '🧪 Test Settings';
+            
+            if (result.dataCollection === 'success') {
+              showStatus('✅ Test successful! Settings are working properly.', 'success');
+            } else {
+              showStatus('⚠️ Test completed with issues. Check system logs.', 'error');
+            }
+          })
+          .withFailureHandler(function(error) {
+            testBtn.disabled = false;
+            testBtn.textContent = '🧪 Test Settings';
+            showStatus('❌ Test failed: ' + error.toString(), 'error');
+          })
+          .testTriggers();
+      });
+      
+      // Save configuration
+      document.getElementById('configForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const config = {
+          collectionFrequency: document.getElementById('collectionFrequency').value,
+          dataRetentionDays: document.getElementById('dataRetention').value,
+          predictionHorizonDays: document.getElementById('predictionHorizon').value,
+          confidenceThreshold: document.getElementById('confidenceThreshold').value,
+          timezone: document.getElementById('timezone').value,
+          reportTime: document.getElementById('reportTime').value,
+          streakAlerts: document.getElementById('streakAlerts').checked,
+          motivationAlerts: document.getElementById('motivationAlerts').checked,
+          achievementAlerts: document.getElementById('achievementAlerts').checked
+        };
+        
+        const saveBtn = document.getElementById('saveBtn');
+        saveBtn.disabled = true;
+        saveBtn.textContent = '💾 Saving...';
+        
+        google.script.run
+          .withSuccessHandler(function(result) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = '💾 Save Configuration';
+            
+            if (result.success) {
+              showStatus('✅ Configuration saved successfully!', 'success');
+              setTimeout(() => {
+                google.script.host.close();
+              }, 2000);
+            } else {
+              showStatus('❌ Save failed: ' + result.error, 'error');
+            }
+          })
+          .withFailureHandler(function(error) {
+            saveBtn.disabled = false;
+            saveBtn.textContent = '💾 Save Configuration';
+            showStatus('❌ Save failed: ' + error.toString(), 'error');
+          })
+          .updateAdvancedConfig(config);
+      });
+      
+      // Reset to defaults
+      document.getElementById('resetBtn').addEventListener('click', function() {
+        if (confirm('Reset all settings to default values?')) {
+          document.getElementById('collectionFrequency').value = '6';
+          document.getElementById('dataRetention').value = '730';
+          document.getElementById('predictionHorizon').value = '30';
+          document.getElementById('confidenceThreshold').value = '0.7';
+          document.getElementById('timezone').value = 'UTC';
+          document.getElementById('reportTime').value = '23';
+          document.getElementById('streakAlerts').checked = true;
+          document.getElementById('motivationAlerts').checked = true;
+          document.getElementById('achievementAlerts').checked = true;
+          
+          showStatus('🔄 Settings reset to defaults', 'success');
+        }
+      });
+      
+      function showStatus(message, type) {
+        const statusDiv = document.getElementById('statusMessage');
+        statusDiv.textContent = message;
+        statusDiv.className = `status-message status-${type}`;
+        statusDiv.style.display = 'block';
+        
+        if (type === 'success') {
+          setTimeout(() => {
+            statusDiv.style.display = 'none';
+          }, 5000);
+        }
+      }
+    </script>
+  </body>
+</html>
